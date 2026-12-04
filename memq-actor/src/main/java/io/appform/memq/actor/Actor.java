@@ -118,6 +118,7 @@ public class Actor<M extends Message> implements AutoCloseable {
     public final boolean publish(final M message) {
         return rootObserver.execute(ActorObserverContext.builder()
                                      .operation(ActorOperation.PUBLISH)
+                                     .messageMeta(new ObserverMessageMeta(message.id(), message.validTill(), System.currentTimeMillis()))
                                      .message(message)
                                      .actorName(name)
                                      .build(),
