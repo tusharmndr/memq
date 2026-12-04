@@ -93,8 +93,8 @@ public class ActorMetricObserver extends ActorObserver {
      */
     private void recordQueueWait(final ActorObserverContext<? extends Message> context,
                                  final MetricData metricData) {
-        val waitMs = System.currentTimeMillis() - context.getMessageMeta().getPublishedAt();
-        metricData.getQueueWait().update(waitMs, TimeUnit.MILLISECONDS);
+        val waitNanos = System.nanoTime() - context.getMessageMeta().getPublishedAtNanos();
+        metricData.getQueueWait().update(waitNanos, TimeUnit.NANOSECONDS);
     }
 
     private MetricData getMetricData(final ActorObserverContext<? extends Message> context) {

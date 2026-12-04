@@ -118,7 +118,8 @@ public class Actor<M extends Message> implements AutoCloseable {
     public final boolean publish(final M message) {
         return rootObserver.execute(ActorObserverContext.builder()
                                      .operation(ActorOperation.PUBLISH)
-                                     .messageMeta(new ObserverMessageMeta(message.id(), message.validTill(), System.currentTimeMillis()))
+                                     .messageMeta(new ObserverMessageMeta(message.id(), message.validTill(),
+                                                                            System.currentTimeMillis(), System.nanoTime()))
                                      .message(message)
                                      .actorName(name)
                                      .build(),
@@ -138,7 +139,7 @@ public class Actor<M extends Message> implements AutoCloseable {
 
    void processWithObserver(final InternalMessage<M> internalMessage) {
         val observerMessageMeta = new ObserverMessageMeta(internalMessage.getId(), internalMessage.getValidTill(),
-                internalMessage.getPublishedAt());
+                internalMessage.getPublishedAt(), internalMessage.getPublishedAtNanos());
         this.rootObserver.execute(ActorObserverContext.builder()
                         .messageMeta(observerMessageMeta)
                         .message(internalMessage.getMessage())
